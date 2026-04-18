@@ -60,7 +60,7 @@ class MainActivity : AppCompatActivity() {
                     //val lista=response.body()
                     listaUsuarios=response.body()?:emptyList()
                     listaUsuarios?.forEach {
-                        Log.d("DB_ANDROID",it.nombre)
+                        Log.d("RETROFIT",it.nombre)
                     }
                 }
             }
@@ -115,7 +115,7 @@ class MainActivity : AppCompatActivity() {
                 nombre="juan",
                 apellidoPaterno= "Perez",
                 email="unpa@gmail.com",
-                password= "123456"
+                contrasena = "123456"
             )
             RetrofitClient.instance.crearUsuario(usuario).enqueue(object: retrofit2.Callback<Usuario>{
                 override fun onResponse(p0: Call<Usuario>, response: Response<Usuario>) {

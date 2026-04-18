@@ -9,7 +9,7 @@ data class Usuario(
     var apellidoMaterno: String?=null,
     var email: String,
     var telefono: String?=null,
-    var password: String?=null,
+    var contrasena: String?=null,
     var activo: Boolean=true,
     var fechaRegistro: Date?=null
 )
