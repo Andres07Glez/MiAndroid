@@ -14,7 +14,6 @@ import mx.edu.unpa.miandroid.client.RetrofitClient
 import mx.edu.unpa.miandroid.model.Usuario
 import retrofit2.Call
 import retrofit2.Response
-import java.util.Date
 
 class MainActivity : AppCompatActivity() {
     lateinit var prefs: SharedPreferences
@@ -51,25 +50,25 @@ class MainActivity : AppCompatActivity() {
         super.onResume()
         //Ya se cargo el layout, el usuario puede interactuar en los elementos en la pantalla
         Log.d("MAIN_ACTIVITY","Metod OnResume")
-        RetrofitClient.instance.getUsuario().enqueue(object :retrofit2.Callback<List<Usuario>>{
-            override fun onResponse(
-                call: Call<List<Usuario>?>,
-                response: Response<List<Usuario>?>) {
-                if (response.isSuccessful){
-                    Log.d("RETROFIT","Conexion exitosa!!!")
-                    //val lista=response.body()
-                    listaUsuarios=response.body()?:emptyList()
-                    listaUsuarios?.forEach {
-                        Log.d("DB_ANDROID",it.nombre)
-                    }
-                }
-            }
-
-            override fun onFailure(call: Call<List<Usuario>?>, t: Throwable) {
-                Log.e("RETROFIT","Fallo:${t.message}")
-                t.printStackTrace()
-            }
-        })
+//        RetrofitClient.instance.getUsuarios().enqueue(object :retrofit2.Callback<List<Usuario>>{
+//            override fun onResponse(
+//                call: Call<List<Usuario>?>,
+//                response: Response<List<Usuario>?>) {
+//                if (response.isSuccessful){
+//                    Log.d("RETROFIT","Conexion exitosa!!!")
+//                    //val lista=response.body()
+//                    listaUsuarios=response.body()?:emptyList()
+//                    listaUsuarios?.forEach {
+//                        Log.d("DB_ANDROID",it.nombre)
+//                    }
+//                }
+//            }
+//
+//            override fun onFailure(call: Call<List<Usuario>?>, t: Throwable) {
+//                Log.e("RETROFIT","Fallo:${t.message}")
+//                t.printStackTrace()
+//            }
+//        })
 
     }
 
@@ -103,26 +102,31 @@ class MainActivity : AppCompatActivity() {
 
     }
     fun login(view: View){
-        val usuario=findViewById<EditText>(R.id.txtUsuario)
-        val password=findViewById<EditText>(R.id.txtPassword)
+        val usuario=findViewById<EditText>(R.id.txtEmail).text.toString()
+        val password=findViewById<EditText>(R.id.txtPassword).text.toString()
 
 //        val intent= Intent(this, Dashboard::class.java)
 //        intent.putExtra("usuario",usuario.toString())
 //        intent.putExtra("password",password.toString())
 //        startActivity(intent)
-        if (usuario.toString().isNotEmpty() && password.toString().isNotEmpty()){
-            val usuario=Usuario(
-                nombre="juan",
-                apellidoPaterno= "Perez",
-                email="unpa@gmail.com",
-                password= "123456"
-            )
-            RetrofitClient.instance.crearUsuario(usuario).enqueue(object: retrofit2.Callback<Usuario>{
+        if (usuario.isNotEmpty() && password.isNotEmpty()){
+
+            RetrofitClient.instance.getUsuarioByEmail(usuario).enqueue(object: retrofit2.Callback<Usuario>{
                 override fun onResponse(p0: Call<Usuario>, response: Response<Usuario>) {
                     if (response.isSuccessful) {
                         Log.d("RETROFIT", "Conexion exitosa!!")
-                        val usuario = response.body()
-                        Log.d("DB_ANDROID", "Uusario Creado" + usuario.toString())
+                        val usuarioByEmail = response.body()
+                        Log.d("DB_ANDROID", "Usuario Creado" + usuarioByEmail?.nombre.toString())
+                        val editar=prefs.edit()
+                        editar.putString("usuario",usuario)
+                        editar.putString("password",password)
+                        editar.apply()
+
+                        val intent= Intent(this@MainActivity, Dashboard::class.java)
+                        startActivity(intent)
+                    }else if(response.code()==404){
+                        Log.e("RETROFIT","Usuario no encontrado")
+
                     }
                 }
 
@@ -133,16 +137,12 @@ class MainActivity : AppCompatActivity() {
             }
             )
 
-
-            val editar=prefs.edit()
-            editar.putString("usuario",usuario.toString())
-            editar.putString("password",password.toString())
-            editar.apply()
-
-            val intent= Intent(this, Dashboard::class.java)
-            startActivity(intent)
         }
 
 
+    }
+    fun create(view: View){
+        val intent= Intent(this, Account::class.java)
+        startActivity(intent)
     }
 }

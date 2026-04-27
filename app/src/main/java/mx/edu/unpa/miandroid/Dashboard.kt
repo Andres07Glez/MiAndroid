@@ -3,16 +3,28 @@ package mx.edu.unpa.miandroid
 import android.content.Intent
 import android.content.SharedPreferences
 import android.os.Bundle
+import android.util.Log
 import android.view.Menu
 import android.view.MenuItem
+import android.widget.LinearLayout
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import mx.edu.unpa.miandroid.adapter.UsuarioAdapter
+import mx.edu.unpa.miandroid.client.RetrofitClient
+import mx.edu.unpa.miandroid.model.Usuario
+import retrofit2.Call
+import retrofit2.Response
 
 class Dashboard : AppCompatActivity() {
     lateinit var prefs: SharedPreferences
+    private var listaUsuarios : List<Usuario> = emptyList()
+    lateinit var recycler: RecyclerView
+    lateinit var adapter: UsuarioAdapter
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -28,6 +40,12 @@ class Dashboard : AppCompatActivity() {
         prefs=getSharedPreferences("sesion",MODE_PRIVATE)
 
         //Toast.makeText(this,"Bienvenido: "+usuario, Toast.LENGTH_LONG).show()
+        recycler=findViewById(R.id.recyclerUsers)
+        adapter= UsuarioAdapter(emptyList())
+
+        recycler.layoutManager= LinearLayoutManager(this)
+        recycler.adapter=adapter
+        cargarUsuario()
     }
 
     override fun onStart() {
@@ -37,7 +55,7 @@ class Dashboard : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         val usuario=prefs.getString("usuario",null)
-        Toast.makeText(this,"Bienvenido: "+usuario, Toast.LENGTH_LONG).show()
+        Toast.makeText(this, "Hi: ${usuario}", Toast.LENGTH_SHORT).show()
 
     }
 
@@ -68,5 +86,34 @@ class Dashboard : AppCompatActivity() {
 
         }
         //return super.onOptionsItemSelected(item)
+    }
+    fun cargarUsuario(){
+        RetrofitClient.instance.getUsuarios().enqueue(object :retrofit2.Callback<List<Usuario>>{
+            override fun onResponse(
+                call: Call<List<Usuario>?>,
+                response: Response<List<Usuario>?>) {
+                if (response.isSuccessful){
+                    Log.d("RETROFIT","Conexion exitosa!!!")
+                    //val lista=response.body()
+                    listaUsuarios=response.body()?:emptyList()
+
+//                    listaUsuarios?.forEach {
+//                        //Log.d("DB_ANDROID",it.nombre)
+//                        Toast.makeText(this,"DB_ANDROID"+it.nombre, Toast.LENGTH_LONG).show()
+//
+//                    }
+                    adapter.actualizarListaUsuarios(listaUsuarios)
+                    Toast.makeText(this@Dashboard,
+                                    "Total usuarios:${listaUsuarios.size}", Toast.LENGTH_LONG).show()
+                }
+            }
+
+            override fun onFailure(call: Call<List<Usuario>?>, t: Throwable) {
+                Toast.makeText(this@Dashboard, "Fallo:${t.message}", Toast.LENGTH_SHORT).show()
+                //Log.e("RETROFIT","Fallo:${t.message}")
+                t.printStackTrace()
+            }
+        })
+
     }
 }

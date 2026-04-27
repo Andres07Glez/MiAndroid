@@ -5,8 +5,13 @@ import retrofit2.Call
 import retrofit2.http.*
 interface UsuarioService {
     @GET("api/usuarios")
-    fun getUsuario(): Call<List<Usuario>>
+    fun getUsuarios(): Call<List<Usuario>>
 
     @POST("api/usuarios")
     fun crearUsuario(@Body usuario:Usuario):Call<Usuario>
+
+    @GET("api/usuarios/email/{email}")
+    fun getUsuarioByEmail(@Path("email") email: String):Call<Usuario>
+
+
 }

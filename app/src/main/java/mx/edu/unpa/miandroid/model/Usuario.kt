@@ -11,5 +11,5 @@ data class Usuario(
     var telefono: String?=null,
     var password: String?=null,
     var activo: Boolean=true,
-    var fechaRegistro: Date?=null
+    var fechaRegistro: String?=null
 )
