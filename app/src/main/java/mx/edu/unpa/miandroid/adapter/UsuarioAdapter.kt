@@ -8,10 +8,10 @@ import androidx.recyclerview.widget.RecyclerView
 import mx.edu.unpa.miandroid.R
 import mx.edu.unpa.miandroid.model.Usuario
 
-class UsuarioAdapter(private var listaUsuarios:List<Usuario>) : RecyclerView.Adapter<UsuarioAdapter.ViewHolder>(){
+class UsuarioAdapter(private var listaUsuarios:List<Usuario>, private val onClick: (Usuario) -> Unit) : RecyclerView.Adapter<UsuarioAdapter.ViewHolder>(){
 
     class ViewHolder(itemView: View): RecyclerView.ViewHolder(itemView){
-        val txtNombre: TextView=itemView.findViewById(R.id.txtNombre)
+        val txtNombre: TextView=itemView.findViewById(R.id.textView)
         val txtEmail: TextView=itemView.findViewById(R.id.txtEmail)
         val txtTelefono: TextView=itemView.findViewById(R.id.txtTelefono)
     }
@@ -25,6 +25,11 @@ class UsuarioAdapter(private var listaUsuarios:List<Usuario>) : RecyclerView.Ada
         holder.txtNombre.text=usuario.nombre
         holder.txtEmail.text=usuario.email
         holder.txtTelefono.text=usuario.telefono
+
+        // Asignar click
+        holder.itemView.setOnClickListener {
+            onClick(usuario)
+        }
     }
 
     override fun getItemCount(): Int {

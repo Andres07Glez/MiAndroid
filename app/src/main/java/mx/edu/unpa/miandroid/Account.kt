@@ -53,7 +53,7 @@ class Account : AppCompatActivity() {
             }
         }
         )
-        val intent= Intent(this, Dashboard::class.java)
+        val intent= Intent(this, MainActivity::class.java)
         startActivity(intent)
 
     }

@@ -39,10 +39,20 @@ class Dashboard : AppCompatActivity() {
 
         prefs=getSharedPreferences("sesion",MODE_PRIVATE)
 
+
+
         //Toast.makeText(this,"Bienvenido: "+usuario, Toast.LENGTH_LONG).show()
         recycler=findViewById(R.id.recyclerUsers)
-        adapter= UsuarioAdapter(emptyList())
+        adapter = UsuarioAdapter(emptyList()) { usuario -> //Click
+            //Toast.makeText(this, "Seleccionado: ${usuario.nombre}", Toast.LENGTH_LONG).show()
 
+            // Enviar a layout
+            val intent = Intent(this, DetalleUsuario::class.java)
+            intent.putExtra("nombre", usuario.nombre)
+            intent.putExtra("email", usuario.email)
+            intent.putExtra("telefono", usuario.telefono)
+            startActivity(intent)
+        }
         recycler.layoutManager= LinearLayoutManager(this)
         recycler.adapter=adapter
         cargarUsuario()
