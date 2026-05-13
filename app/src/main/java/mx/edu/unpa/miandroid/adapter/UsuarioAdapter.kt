@@ -11,7 +11,7 @@ import mx.edu.unpa.miandroid.model.Usuario
 class UsuarioAdapter(private var listaUsuarios:List<Usuario>, private val onClick: (Usuario) -> Unit) : RecyclerView.Adapter<UsuarioAdapter.ViewHolder>(){
 
     class ViewHolder(itemView: View): RecyclerView.ViewHolder(itemView){
-        val txtNombre: TextView=itemView.findViewById(R.id.textView)
+        val txtNombre: TextView=itemView.findViewById(R.id.txtNombre)
         val txtEmail: TextView=itemView.findViewById(R.id.txtEmail)
         val txtTelefono: TextView=itemView.findViewById(R.id.txtTelefono)
     }

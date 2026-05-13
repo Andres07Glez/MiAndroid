@@ -48,6 +48,7 @@ class Dashboard : AppCompatActivity() {
 
             // Enviar a layout
             val intent = Intent(this, DetalleUsuario::class.java)
+            intent.putExtra("foto",usuario.foto)
             intent.putExtra("nombre", usuario.nombre)
             intent.putExtra("email", usuario.email)
             intent.putExtra("telefono", usuario.telefono)

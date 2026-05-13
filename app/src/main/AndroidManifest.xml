@@ -3,6 +3,14 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.CAMERA"/>
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false"/>
 
     <application
         android:allowBackup="true"
@@ -22,10 +30,10 @@
             android:name=".Account"
             android:exported="false"
             android:theme="@style/Theme.MiAndroid" />
-        <activity
-            android:name=".Account1"
-            android:exported="false"
-            android:theme="@style/Theme.MiAndroid" />
+<!--        <activity-->
+<!--            android:name=".Account1"-->
+<!--            android:exported="false"-->
+<!--            android:theme="@style/Theme.MiAndroid" />-->
         <activity
             android:name=".Dashboard"
             android:exported="false"
