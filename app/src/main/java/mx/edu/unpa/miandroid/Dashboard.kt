@@ -48,10 +48,12 @@ class Dashboard : AppCompatActivity() {
 
             // Enviar a layout
             val intent = Intent(this, DetalleUsuario::class.java)
-            intent.putExtra("foto",usuario.foto)
-            intent.putExtra("nombre", usuario.nombre)
-            intent.putExtra("email", usuario.email)
-            intent.putExtra("telefono", usuario.telefono)
+//            intent.putExtra("foto",usuario.foto)
+//            intent.putExtra("nombre", usuario.nombre)
+//            intent.putExtra("email", usuario.email)
+//            intent.putExtra("telefono", usuario.telefono)
+            intent.putExtra("usuario",usuario)
+            Log.d("ENVIO","enviando a detalle usuario")
             startActivity(intent)
         }
         recycler.layoutManager= LinearLayoutManager(this)
@@ -65,8 +67,9 @@ class Dashboard : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
-        val usuario=prefs.getString("usuario",null)
-        Toast.makeText(this, "Hi: ${usuario}", Toast.LENGTH_SHORT).show()
+//        val usuario=prefs.getString("usuario",null)
+//        Toast.makeText(this, "Hi: ${usuario}", Toast.LENGTH_SHORT).show()
+        cargarUsuario()
 
     }
 

@@ -1,5 +1,6 @@
 package mx.edu.unpa.miandroid.model
 
+import java.io.Serializable
 import java.util.Date
 
 data class Usuario(
@@ -13,4 +14,4 @@ data class Usuario(
     var foto: String?=null,
     var activo: Boolean=true,
     var fechaRegistro: String?=null
-)
+): Serializable

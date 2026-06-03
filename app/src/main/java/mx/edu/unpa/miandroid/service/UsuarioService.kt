@@ -1,5 +1,6 @@
 package mx.edu.unpa.miandroid.service
 
+import mx.edu.unpa.miandroid.model.UploadFile
 import mx.edu.unpa.miandroid.model.Usuario
 import okhttp3.MultipartBody
 import retrofit2.Call
@@ -15,7 +16,7 @@ interface UsuarioService {
     fun getUsuarioByEmail(@Path("email") email: String):Call<Usuario>
 
     @PUT("api/usuarios/{id}")
-    fun actualizarUsuario(@Path("id")id:Int): Call<Void>
+    fun actualizarUsuario(@Path("id")id:Int,@Body usuario: Usuario): Call<Usuario>
 
     @DELETE("api/usuarios/{id}")
     fun eliminarUsuario(@Path("id")id:Int): Call<Void>
@@ -24,6 +25,6 @@ interface UsuarioService {
     @POST("api/upload")
     fun uploadImage(
         @Part file: MultipartBody.Part
-    ): Call<String>
+    ): Call<UploadFile>
 
 }
